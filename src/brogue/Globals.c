@@ -1062,6 +1062,8 @@ creatureType monsterCatalog[NUMBER_MONSTER_KINDS] = {
         (MONST_IMMUNE_TO_WATER | MONST_SUBMERGES | MONST_NEVER_SLEEPS | MONST_FEMALE), (MA_ATTACKS_ALL_ADJACENT)},
     {0, "salamander",   G_SALAMANDER,    &salamanderColor,60,    70,     150,    {5, 11, 3},     10, 100,    100,    DF_ASH_BLOOD,   SALAMANDER_LIGHT,    true,  100, DF_SALAMANDER_FLAME, {0},
         (MONST_IMMUNE_TO_FIRE | MONST_SUBMERGES | MONST_NEVER_SLEEPS | MONST_FIERY | MONST_MALE), (MA_ATTACKS_EXTEND)},
+    {0, "mummy",        G_ZOMBIE,    &white,       50,    0,     120,    {2,  6,  1},     0, 100,    100,    DF_ASH_BLOOD,   0,    true,  0,  0, {0},
+        (MONST_FLITS), (MA_HIT_CURSE)},   
     {0, "explosive bloat",G_BLOAT,  &orange,        10,     0,      100,    {0, 0, 0},      5,  100,    100,    DF_RED_BLOOD,   EXPLOSIVE_BLOAT_LIGHT,    false,0, DF_BLOAT_EXPLOSION, {0},
         (MONST_FLIES | MONST_FLITS), (MA_KAMIKAZE | MA_DF_ON_DEATH)},
     {0, "dar blademaster",G_DAR_BLADEMASTER,  &purple,        35,     70,     160,    {5, 9, 2},      20, 100,    100,    DF_RED_BLOOD,   0,    false,      0,      0,              {BOLT_BLINKING},
@@ -1240,6 +1242,9 @@ const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
     {"A serpent wreathed in flames and carrying a burning lash, salamanders dwell in lakes of fire and emerge when they sense a nearby victim, leaving behind a trail of glowing embers.",
         "studying", "Studying",
         {"whips", "lashes", {0}}},
+    {"Preserved by bandages, the mummy hobbles toward treasure hunters in hopes of inflicting its curse.",
+        "draining", "Drinking",
+        {"throttles", "strangles", {0}}},
     {"This rare subspecies of bloat is little more than a thin membrane surrounding a bladder of highly explosive gases. The slightest stress will cause $HIMHER to rupture in spectacular and deadly fashion.",
         "gazing at", "Gazing",
         {"bumps", {0}},
@@ -1395,7 +1400,7 @@ const monsterClass monsterClassCatalog[MONSTER_CLASS_COUNT] = {
     {"goblin",          10,         10,         {MK_GOBLIN, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN_TOTEM, MK_GOBLIN_CHIEFTAN, MK_SPECTRAL_BLADE}},
     {"ogre",            10,         16,         {MK_OGRE, MK_OGRE_SHAMAN, MK_OGRE_TOTEM}},
     {"dragon",          10,         -1,         {MK_DRAGON}},
-    {"undead",          10,         -1,         {MK_ZOMBIE, MK_WRAITH, MK_VAMPIRE, MK_PHANTOM, MK_LICH, MK_REVENANT}},
+    {"undead",          10,         -1,         {MK_ZOMBIE, MK_WRAITH, MK_MUMMY, MK_VAMPIRE, MK_PHANTOM, MK_LICH, MK_REVENANT}},
     {"jelly",           10,         15,         {MK_PINK_JELLY, MK_BLACK_JELLY, MK_ACID_JELLY}},
     {"turret",          5,          18,         {MK_ARROW_TURRET, MK_SPARK_TURRET, MK_DART_TURRET, MK_FLAME_TURRET}},
     {"infernal",        10,         -1,         {MK_FLAMEDANCER, MK_IMP, MK_REVENANT, MK_FURY, MK_PHANTOM, MK_IFRIT}},
@@ -1689,6 +1694,8 @@ const monsterAbility monsterAbilityCatalog[32] = {
     {"attacks with a whip",                         false}, // MA_ATTACKS_EXTEND
     {"pushes opponents backward when $HESHE hits",  false}, // MA_ATTACKS_STAGGER
     {"avoids attacking in corridors in a group",    true},  // MA_AVOID_CORRIDORS
+    {"reflects magic spells back at the caster",    true},  // MA_REFLECT_100
+    {"can curse equipment",                         true},  // MA_HIT_CURSE
 };
 
 const char monsterBehaviorFlagDescriptions[32][COLS] = {
@@ -1744,6 +1751,7 @@ const char monsterAbilityFlagDescriptions[32][COLS] = {
     "pushes opponents backward when $HESHE hits", // MA_ATTACKS_STAGGER
     "avoids attacking in corridors in a group", // MA_AVOID_CORRIDORS
     "reflects magic spells back at the caster", // MA_REFLECT_100
+    "can curse equipment",                      // MA_HIT_CURSE
 };
 
 const char monsterBookkeepingFlagDescriptions[32][COLS] = {
