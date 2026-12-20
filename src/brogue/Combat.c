@@ -470,6 +470,32 @@ static void specialHit(creature *attacker, creature *defender, short damage) {
                 }
             }
         }
+        if (attacker->info.abilityFlags & MA_HIT_CURSE) {
+            item *curseCandidates[4];
+            short curseCandidateCount = 0;
+
+            if (rogue.weapon && !(rogue.weapon->flags & ITEM_CURSED)) {
+                curseCandidates[curseCandidateCount++] = rogue.weapon;
+            }
+            if (rogue.armor && !(rogue.armor->flags & ITEM_CURSED)) {
+                curseCandidates[curseCandidateCount++] = rogue.armor;
+            }
+            if (rogue.ringLeft && !(rogue.ringLeft->flags & ITEM_CURSED)) {
+                curseCandidates[curseCandidateCount++] = rogue.ringLeft;
+            }
+            if (rogue.ringRight && !(rogue.ringRight->flags & ITEM_CURSED)) {
+                curseCandidates[curseCandidateCount++] = rogue.ringRight;
+            }
+
+            if (curseCandidateCount) {
+                theItem = curseCandidates[rand_range(1, curseCandidateCount) - 1];
+                theItem->flags |= ITEM_CURSED;
+                monsterName(buf2, attacker, true);
+                itemName(theItem, buf3, false, false, NULL);
+                sprintf(buf, "%s cursed your %s!", buf2, buf3);
+                messageWithColor(buf, &badMessageColor, 0);
+            }
+        }
     }
     if (attacker->info.abilityFlags & MA_HIT_BURN) {
         exposeCreatureToFire(defender);

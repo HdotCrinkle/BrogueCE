@@ -1054,6 +1054,8 @@ creatureType monsterCatalog[NUMBER_MONSTER_KINDS] = {
     {0, "wraith",       G_WRAITH,    &wraithColor,   50,     60,     120,    {6, 13, 2},     5,  50,     100,    DF_GREEN_BLOOD, 0,    true,       0,      0,              {0},
         (MONST_FLEES_NEAR_DEATH)},
     {0, "zombie",       G_ZOMBIE,    &vomitColor,    80,     0,      120,    {7, 12, 1},     0,  100,    100,    DF_ROT_GAS_BLOOD,0,    true,      100,    DF_ROT_GAS_PUFF, {0}},
+    {0, "mummy",        G_ZOMBIE,    &white,       50,    0,     120,    {5,  11,  3},     0, 100,    100,    DF_ASH_BLOOD,   0,    true,  0,  0, {0},
+        (MONST_FLITS), (MA_HIT_CURSE)},   
     {0, "troll",        G_TROLL,    &trollColor,    65,     70,     125,    {10, 15, 3},    1,  100,    100,    DF_RED_BLOOD,   0,    true,       0,      0,              {0},
         (MONST_MALE | MONST_FEMALE)},
     {0, "ogre shaman",  G_OGRE_MAGIC,    &green,         45,     40,     100,    {5, 9, 1},      20, 100,    200,    DF_RED_BLOOD,   0,    true,       0,      0,              {BOLT_HASTE, BOLT_SPARK},
@@ -1226,6 +1228,9 @@ const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
     {"The zombie is the accursed product of a long-forgotten ritual. Perpetually decaying flesh hangs from $HISHER bones in shreds and releases a flammable stench that will induce violent nausea with one whiff.",
         "rending", "Eating",
         {"hits", "bites", {0}}},
+    {"Preserved by bandages, the mummy hobbles toward treasure hunters in hope of inflicting its curse.",
+        "draining", "Drinking",
+        {"throttles", "strangles", {0}}},
     {"An enormous, disfigured creature covered in phlegm and warts, the troll regenerates very quickly and attacks with astonishing strength. Many adventures have ended at $HISHER misshapen hands.",
         "eating", "Eating",
         {"cudgels", "clubs", "bludgeons", "pummels", "batters"}},
@@ -1395,7 +1400,7 @@ const monsterClass monsterClassCatalog[MONSTER_CLASS_COUNT] = {
     {"goblin",          10,         10,         {MK_GOBLIN, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN_TOTEM, MK_GOBLIN_CHIEFTAN, MK_SPECTRAL_BLADE}},
     {"ogre",            10,         16,         {MK_OGRE, MK_OGRE_SHAMAN, MK_OGRE_TOTEM}},
     {"dragon",          10,         -1,         {MK_DRAGON}},
-    {"undead",          10,         -1,         {MK_ZOMBIE, MK_WRAITH, MK_VAMPIRE, MK_PHANTOM, MK_LICH, MK_REVENANT}},
+    {"undead",          10,         -1,         {MK_ZOMBIE, MK_WRAITH, MK_MUMMY, MK_VAMPIRE, MK_PHANTOM, MK_LICH, MK_REVENANT}},
     {"jelly",           10,         15,         {MK_PINK_JELLY, MK_BLACK_JELLY, MK_ACID_JELLY}},
     {"turret",          5,          18,         {MK_ARROW_TURRET, MK_SPARK_TURRET, MK_DART_TURRET, MK_FLAME_TURRET}},
     {"infernal",        10,         -1,         {MK_FLAMEDANCER, MK_IMP, MK_REVENANT, MK_FURY, MK_PHANTOM, MK_IFRIT}},
@@ -1689,6 +1694,8 @@ const monsterAbility monsterAbilityCatalog[32] = {
     {"attacks with a whip",                         false}, // MA_ATTACKS_EXTEND
     {"pushes opponents backward when $HESHE hits",  false}, // MA_ATTACKS_STAGGER
     {"avoids attacking in corridors in a group",    true},  // MA_AVOID_CORRIDORS
+    {"reflects magic spells back at the caster",    true},  // MA_REFLECT_100
+    {"can curse equipment",                         true},  // MA_HIT_CURSE
 };
 
 const char monsterBehaviorFlagDescriptions[32][COLS] = {
@@ -1744,6 +1751,7 @@ const char monsterAbilityFlagDescriptions[32][COLS] = {
     "pushes opponents backward when $HESHE hits", // MA_ATTACKS_STAGGER
     "avoids attacking in corridors in a group", // MA_AVOID_CORRIDORS
     "reflects magic spells back at the caster", // MA_REFLECT_100
+    "can curse equipment",                      // MA_HIT_CURSE
 };
 
 const char monsterBookkeepingFlagDescriptions[32][COLS] = {
