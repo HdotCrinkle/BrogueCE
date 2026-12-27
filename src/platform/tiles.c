@@ -7,10 +7,10 @@
 #define PI  3.14159265358979323846
 
 #define PNG_WIDTH    2048   // width (px) of the source PNG
-#define PNG_HEIGHT   5568   // height (px) of the source PNG
+#define PNG_HEIGHT   5800   // height (px) of the source PNG
 #define TILE_WIDTH    128   // width (px) of a single tile in the source PNG
 #define TILE_HEIGHT   232   // height (px) of a single tile in the source PNG
-#define TILE_ROWS      24   // number of rows in the source PNG
+#define TILE_ROWS      25   // number of rows in the source PNG
 #define TILE_COLS      16   // number of columns in the source PNG
 #define TEXT_X_HEIGHT 100   // height (px) of the 'x' outline
 #define TEXT_BASELINE  46   // height (px) of the blank space below the 'x' outline
@@ -303,7 +303,7 @@ static double downscaleTile(SDL_Surface *surface, int tileWidth, int tileHeight,
     downscaled:
 
     // procedural wall tops: diagonal sine waves
-    if ((row == 16 && column == 2 || row == 21 && column == 1 || row == 22 && column == 4) && !optimizing) {
+    if ((row == 16 && column == 3 || row == 21 && column == 2 || row == 22 && column == 5) && !optimizing) {
         for (int y = 0; y < tileHeight; y++) {
             if (row != 21 && (y > tileHeight / 2 || (values[y * tileWidth] & 0xffffffffU))) break;
             for (int x = 0; x < tileWidth; x++) {
@@ -691,12 +691,11 @@ void updateScreen(void) {
                     if (step != textureIndex) {
                         continue; // this tile uses another texture and gets painted at another step
                     }
-
                     int tileRow    = tile->charIndex / 16;
                     int tileColumn = tile->charIndex % 16;
 
                     if (tileEmpty[tileRow][tileColumn]
-                            && !(tileRow == 21 && tileColumn == 1)) {  // wall top (procedural)
+                            && !(tileRow == 21 && tileColumn == 2)) {  // wall top (procedural)
                         continue; // there is nothing to draw
                     }
 

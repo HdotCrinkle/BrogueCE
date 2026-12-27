@@ -78,6 +78,7 @@ unsigned int glyphToUnicode(enum displayGlyph glyph) {
         case G_BOG_MONSTER: return 'B';
         case G_CENTAUR: return 'C';
         case G_DRAGON: return 'D';
+        case G_EGYPTIAN: return 'E';
         case G_FLAMEDANCER: return 'F';
         case G_GOLEM: return 'G';
         case G_TENTACLE_HORROR: return 'H';
@@ -204,16 +205,16 @@ boolean isEnvironmentGlyph(enum displayGlyph glyph) {
         case G_ANCIENT_SPIRIT: case G_BAT: case G_BLOAT: case G_BOG_MONSTER:
         case G_CENTAUR: case G_CENTIPEDE: case G_DAR_BATTLEMAGE: case G_DAR_BLADEMASTER:
         case G_DAR_PRIESTESS: case G_DEMON: case G_DRAGON: case G_EEL:
-        case G_FLAMEDANCER: case G_FURY: case G_GOBLIN: case G_GOBLIN_CHIEFTAN:
-        case G_GOBLIN_MAGIC: case G_GOLEM: case G_GUARDIAN: case G_IFRIT:
-        case G_IMP: case G_JACKAL: case G_JELLY: case G_KOBOLD:
-        case G_KRAKEN: case G_LICH: case G_MONKEY: case G_MOUND:
-        case G_NAGA: case G_OGRE: case G_OGRE_MAGIC: case G_PHANTOM:
-        case G_PHOENIX: case G_PIXIE: case G_PLAYER: case G_RAT:
-        case G_REVENANT: case G_SALAMANDER: case G_SPIDER: case G_TENTACLE_HORROR:
-        case G_TOAD: case G_TROLL: case G_UNDERWORM: case G_UNICORN:
-        case G_VAMPIRE: case G_WARDEN: case G_WINGED_GUARDIAN: case G_WISP:
-        case G_WRAITH: case G_ZOMBIE:
+        case G_EGYPTIAN: case G_FLAMEDANCER: case G_FURY: case G_GOBLIN:
+        case G_GOBLIN_CHIEFTAN: case G_GOBLIN_MAGIC: case G_GOLEM: case G_GUARDIAN:
+        case G_IFRIT: case G_IMP: case G_JACKAL: case G_JELLY:
+        case G_KOBOLD: case G_KRAKEN: case G_LICH: case G_MONKEY:
+        case G_MOUND: case G_NAGA: case G_OGRE: case G_OGRE_MAGIC:
+        case G_PHANTOM: case G_PHOENIX: case G_PIXIE: case G_PLAYER:
+        case G_RAT: case G_REVENANT: case G_SALAMANDER: case G_SPIDER:
+        case G_TENTACLE_HORROR: case G_TOAD: case G_TROLL: case G_UNDERWORM:
+        case G_UNICORN: case G_VAMPIRE: case G_WARDEN: case G_WINGED_GUARDIAN:
+        case G_WISP: case G_WRAITH: case G_ZOMBIE:
             return false;
 
         // everything else is considered part of the environment

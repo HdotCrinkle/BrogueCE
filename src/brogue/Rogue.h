@@ -247,6 +247,7 @@ enum displayGlyph {
     G_BOG_MONSTER,
     G_CENTAUR,
     G_DRAGON,
+    G_EGYPTIAN,
     G_FLAMEDANCER,
     G_GOLEM,
     G_TENTACLE_HORROR,
@@ -1020,6 +1021,7 @@ enum monsterTypes {
     MK_WILL_O_THE_WISP,
     MK_WRAITH,
     MK_ZOMBIE,
+    MK_EGYPTIAN,
     MK_TROLL,
     MK_OGRE_SHAMAN,
     MK_NAGA,
@@ -2121,9 +2123,10 @@ enum monsterAbilityFlags {
     MA_ATTACKS_STAGGER              = Fl(16),   // monster attacks will push the player backward by one space if there is room
     MA_AVOID_CORRIDORS              = Fl(17),   // monster will avoid corridors when hunting
     MA_REFLECT_100                  = Fl(18),   // monster reflects 100% of bolts directly back at the caster
+    MA_HIT_CURSE                    = Fl(19),   // monster can hit to curse equipment
 
     SPECIAL_HIT                     = (MA_HIT_HALLUCINATE | MA_HIT_STEAL_FLEE | MA_HIT_DEGRADE_ARMOR | MA_POISONS
-                                       | MA_TRANSFERENCE | MA_CAUSES_WEAKNESS | MA_HIT_BURN | MA_ATTACKS_STAGGER),
+                                       | MA_TRANSFERENCE | MA_CAUSES_WEAKNESS | MA_HIT_BURN | MA_ATTACKS_STAGGER | MA_HIT_CURSE),
     LEARNABLE_ABILITIES             = (MA_TRANSFERENCE | MA_CAUSES_WEAKNESS),
 
     MA_NON_NEGATABLE_ABILITIES      = (MA_ATTACKS_PENETRATE | MA_ATTACKS_ALL_ADJACENT | MA_ATTACKS_EXTEND | MA_ATTACKS_STAGGER),

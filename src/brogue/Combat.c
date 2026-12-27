@@ -470,6 +470,28 @@ static void specialHit(creature *attacker, creature *defender, short damage) {
                 }
             }
         }
+        if (attacker->info.abilityFlags & MA_HIT_CURSE) {
+            itemCandidates = numberOfMatchingPackItems(ALL_ITEMS, ITEM_EQUIPPED, ITEM_CURSED, false);
+            if (itemCandidates) {
+                randItemIndex = rand_range(1, itemCandidates);
+                for (theItem = packItems->nextItem; theItem != NULL; theItem = theItem->nextItem) {
+                    if ((theItem->flags & ITEM_EQUIPPED) && !(theItem->flags & ITEM_CURSED)) {
+                        if (randItemIndex == 1) {
+                            break;
+                        } else {
+                            randItemIndex--;
+                        }
+                    }
+                }
+                if (theItem) {
+                    theItem->flags |= ITEM_CURSED;
+                    monsterName(buf2, attacker, true);
+                    itemName(theItem, buf3, false, false, NULL);
+                    sprintf(buf, "%s cursed your %s!", buf2, buf3);
+                    messageWithColor(buf, &badMessageColor, 0);
+                }
+            }
+        }
     }
     if (attacker->info.abilityFlags & MA_HIT_BURN) {
         exposeCreatureToFire(defender);
