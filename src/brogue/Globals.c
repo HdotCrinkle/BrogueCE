@@ -1103,6 +1103,8 @@ creatureType monsterCatalog[NUMBER_MONSTER_KINDS] = {
         (MONST_REFLECT_50 | MONST_DIES_IF_NEGATED)},
     {0, "dragon",       G_DRAGON,    &dragonColor,   150,    90,     250,    {25, 50, 4},    20, 50,     200,    DF_GREEN_BLOOD, 0,    true,       0,      0,              {BOLT_DRAGONFIRE},
         (MONST_IMMUNE_TO_FIRE | MONST_CARRY_ITEM_100), (MA_ATTACKS_ALL_ADJACENT)},
+    {0, "dar sorceress",G_DAR_BATTLEMAGE,   &green,  20,     60,     100,    {1, 3, 1},      20, 100,    100,    DF_RED_BLOOD,   0,    false,      0,      0,              {BOLT_POISON, BOLT_INVISIBILITY_2},
+        (MONST_MAINTAINS_DISTANCE | MONST_CARRY_ITEM_25 | MONST_FEMALE), (MA_AVOID_CORRIDORS)},
 
     // bosses
     {0, "goblin warlord",G_GOBLIN_CHIEFTAN,   &blue,          30,     17,     100,    {3, 6, 1},      20, 100,    100,    DF_RED_BLOOD,   0,    false,      0,      0,              {0},
@@ -1308,6 +1310,9 @@ const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
     {"An ancient serpent of the world's deepest places, the dragon's immense form belies its lightning-quick speed and testifies to $HISHER breathtaking strength. An undying furnace of white-hot flames burns within $HISHER scaly hide, and few could withstand a single moment under $HISHER infernal lash.",
         "consuming", "Consuming",
         {"claws", "tail-whips", "bites", {0}}},
+    {"The dar sorceress's eyes glow like embers and $HISHER hands radiate an occult heat.",
+        "transmuting", "Transmuting",
+        {"cuts", {0}}},
 
     {"Taller, stronger and smarter than other goblins, the warlord commands the loyalty of $HISHER kind and can summon them into battle.",
         "chanting over", "Chanting",

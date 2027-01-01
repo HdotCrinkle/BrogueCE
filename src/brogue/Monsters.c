@@ -2724,6 +2724,14 @@ static boolean specificallyValidBoltTarget(creature *caster, creature *target, e
                 return false;
             }
             break;
+        case BE_INVISIBILITY:
+            if (target->status[STATUS_INVISIBLE]) {
+                return false;
+            }
+            if (!targetEligibleForCombatBuff(caster, target)) {
+                return false;
+            }
+            break;
         case BE_SHIELDING:
             if (target->status[STATUS_SHIELDED]) {
                 return false;
