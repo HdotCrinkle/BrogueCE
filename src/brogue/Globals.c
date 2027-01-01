@@ -1103,6 +1103,8 @@ creatureType monsterCatalog[NUMBER_MONSTER_KINDS] = {
         (MONST_REFLECT_50 | MONST_DIES_IF_NEGATED)},
     {0, "dragon",       G_DRAGON,    &dragonColor,   150,    90,     250,    {25, 50, 4},    20, 50,     200,    DF_GREEN_BLOOD, 0,    true,       0,      0,              {BOLT_DRAGONFIRE},
         (MONST_IMMUNE_TO_FIRE | MONST_CARRY_ITEM_100), (MA_ATTACKS_ALL_ADJACENT)},
+    {0, "black unicorn",G_UNICORN,    &black,   40,     60,     175,    {2, 10, 2},     20, 50,     100,    DF_RED_BLOOD,   0,    true, 1,DF_UNICORN_POOP, {BOLT_POISON, BOLT_LIGHTNING},
+        (MONST_MAINTAINS_DISTANCE | MONST_MALE | MONST_FEMALE), (0)},
 
     // bosses
     {0, "goblin warlord",G_GOBLIN_CHIEFTAN,   &blue,          30,     17,     100,    {3, 6, 1},      20, 100,    100,    DF_RED_BLOOD,   0,    false,      0,      0,              {0},
@@ -1308,6 +1310,9 @@ const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
     {"An ancient serpent of the world's deepest places, the dragon's immense form belies its lightning-quick speed and testifies to $HISHER breathtaking strength. An undying furnace of white-hot flames burns within $HISHER scaly hide, and few could withstand a single moment under $HISHER infernal lash.",
         "consuming", "Consuming",
         {"claws", "tail-whips", "bites", {0}}},
+    {"Black unicorns are rumored to be repelled by virgins -- is there a hint of accusation in $HISHER gaze?",
+        "consecrating", "Consecrating",
+        {"pokes", "stabs", "gores", {0}}},
 
     {"Taller, stronger and smarter than other goblins, the warlord commands the loyalty of $HISHER kind and can summon them into battle.",
         "chanting over", "Chanting",

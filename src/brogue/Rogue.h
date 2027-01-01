@@ -1045,6 +1045,7 @@ enum monsterTypes {
     MK_TENTACLE_HORROR,
     MK_GOLEM,
     MK_DRAGON,
+    MK_BLACK_UNICORN,
 
     MK_GOBLIN_CHIEFTAN,
     MK_BLACK_JELLY,
